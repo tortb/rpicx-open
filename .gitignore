@@ -1,0 +1,41 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Local runtime data
+media/
+objects/
+backend/api
+backend/bin/
+backend/migrate
+backend/worker
+backend/tus-chunks/
+*.log
+
+# IDE metadata
+.trae/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JWT signing keys (local secrets, never commit private key)
+backend/jwt-private.pem
+backend/jwt-public.pem
+
+# Playwright test artifacts (ephemeral, contains binaries)
+apps/web/test-results/
+deploy/
+
+# local migration workspace (not part of the open-source export)
+OSS_MIGRATION/
