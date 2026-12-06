@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "title": "Contactez-nous",
+    "subtitle": "Si vous avez besoin d'aide, joignez-nous via l'un des canaux ci-dessous.",
+    "empty": "Aucun canal de contact public n'est encore configuré.",
+    "noscript": "JavaScript est nécessaire pour afficher les adresses e-mail complètes et les codes QR. Veuillez activer JavaScript dans votre navigateur.",
+    "sendEmail": "Envoyer un e-mail",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie, copiez manuellement",
+    "open": "Ouvrir",
+    "qrZoom": "Agrandir le code QR",
+    "close": "Fermer",
+    "prepareTitle": "Avant de nous contacter",
+    "prepareUser": "Votre nom d'utilisateur ou e-mail d'inscription",
+    "prepareIssue": "Une description détaillée du problème (avec les messages d'erreur)",
+    "warning": "N'envoyez jamais de mot de passe, de code de vérification ou de clé complète dans votre message.",
+    "loading": "Chargement…",
+    "loadFailed": "Échec du chargement des informations de contact. Veuillez réessayer plus tard.",
+    "retry": "Réessayer",
+    "prepareProof": "Justificatif ou précisions (le cas échéant)"
+  },
+  "legal": {
+    "back": "Retour",
+    "notFound": "Ce document est introuvable ou n'a pas encore été publié.",
+    "fallback": "Ce document n'est pas disponible dans la langue actuelle ; la version {{locale}} est affichée.",
+    "version": "Version {{version}}",
+    "effectiveAt": "En vigueur : {{date}}",
+    "loading": "Chargement…",
+    "loadFailed": "Échec du chargement du document. Veuillez réessayer plus tard.",
+    "retry": "Réessayer"
+  },
+  "footer": {
+    "contact": "Contactez-nous",
+    "legal": "Accords et politiques",
+    "qualifications": "Licences et certificats",
+    "icpTitle": "Portail de dépôt MIIT",
+    "policeTitle": "Plateforme nationale de gestion de la sécurité Internet",
+    "rights": "Tous droits réservés",
+    "qualificationTitle": "Certificats",
+    "qualificationUpdated": "Mis à jour {{date}}",
+    "viewerClose": "Fermer",
+    "loadFailed": "Échec du chargement des informations du site"
+  }
+}

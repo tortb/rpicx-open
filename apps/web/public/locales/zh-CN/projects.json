@@ -1,0 +1,114 @@
+{
+  "projectDetail": {
+    "apiKeysDesc": "创建与撤销访问密钥",
+    "logsTitle": "操作日志",
+    "logsDesc": "查看项目内的所有操作记录"
+  },
+  "projectSettings": {
+    "infoTitle": "项目信息",
+    "nameLabel": "名称",
+    "slugLabel": "Slug（不可与其他项目重复）",
+    "descLabel": "描述",
+    "saved": "设置已保存",
+    "membersTitle": "成员",
+    "roleLine": "你的角色：{{role}}",
+    "memberIdPlaceholder": "用户 ID（UUID）",
+    "memberRoleAria": "成员角色",
+    "addMemberBtn": "添加成员",
+    "memberAdded": "成员已添加（或已更新角色）",
+    "removeBtn": "移除",
+    "memberRemoved": "成员已移除",
+    "dangerTitle": "危险区",
+    "dangerDesc": "删除项目会级联删除成员、API 密钥、上传记录与日志。此操作不可撤销。",
+    "deleteProjectBtn": "删除项目",
+    "deleteDialogTitle": "删除该项目？",
+    "deleteDialogMessage": "删除项目会级联删除成员、API 密钥、上传记录与日志。此操作不可撤销。"
+  },
+  "apiKeys": {
+    "createTitle": "创建 API Key",
+    "namePlaceholder": "名称（如 Production）",
+    "scopeAria": "权限范围",
+    "createBtn": "创建",
+    "errNameRequired": "请输入 Key 名称",
+    "created": "API Key 创建成功",
+    "plainHint": "明文只在创建成功时显示一次，数据库仅保存哈希。",
+    "createdHint": "创建成功！请立即复制，关闭后不可再次查看。",
+    "emptyTitle": "暂无 API Key",
+    "emptyDesc": "创建项目级 API Key 用于编程访问。",
+    "revoked": "已撤销",
+    "createdAt": "创建于 {{date}}",
+    "lastUsedAt": "最近使用 {{date}}",
+    "revoke": "撤销",
+    "revokeDialogTitle": "撤销 API Key",
+    "revokeDialogDesc": "确定撤销该 API Key 吗？使用它的客户端将立即失效。"
+  },
+  "projectFiles": {
+    "requestingSignature": "申请上传签名...",
+    "uploadingDirect": "直传对象存储中（浏览器 → 对象存储）...",
+    "directUploadFailed": "直传失败：HTTP {{status}}",
+    "uploadSuccess": "上传成功，文件已存入 {{storage}}，审核通过后即可公开访问",
+    "uploadFailed": "上传失败",
+    "uploading": "上传中...",
+    "uploadBtn": "上传文件",
+    "refreshTitle": "刷新",
+    "refreshAria": "刷新文件列表",
+    "intro": "文件通过 Presigned URL 从浏览器直接上传/下载到对象存储，服务器不代理文件内容。列表聚合项目下全部存储，每行标注文件实际所在的存储。",
+    "emptyTitle": "暂无文件",
+    "emptyDesc": "上传第一个文件，体验浏览器直传对象存储。",
+    "colKey": "对象 Key",
+    "colSize": "大小",
+    "colModified": "修改时间",
+    "downloadTitle": "签名下载",
+    "title": "项目文件",
+    "upload": "上传文件",
+    "download": "下载"
+  },
+  "projectTabs": {
+    "backToList": "项目列表",
+    "overview": "概览",
+    "files": "文件",
+    "apiKeys": "API Keys",
+    "logs": "日志",
+    "settings": "设置"
+  },
+  "shared": {
+    "newProject": "新建项目",
+    "createProject": "创建项目",
+    "create": "创建",
+    "creating": "创建中...",
+    "createdAt": "创建于 {{date}}",
+    "loading": "加载中...",
+    "refresh": "刷新"
+  },
+  "dashboard": {
+    "title": "项目控制台",
+    "subtitle": "管理项目成员、API 密钥与上传文件，供 SDK 与自动化流程调用。",
+    "myProjects": "我的项目",
+    "emptyTitle": "还没有项目",
+    "emptyDesc": "创建第一个项目，生成 API 密钥并开始上传文件。"
+  },
+  "projects": {
+    "desc": "管理项目、成员与 API 接入。",
+    "namePlaceholder": "项目名称（必填）",
+    "slugPlaceholder": "Slug（可选，如 my-image-cdn）",
+    "emptyTitle": "暂无项目",
+    "emptyDesc": "创建项目后即可生成 API 密钥并上传文件。",
+    "errNameRequired": "请输入项目名称",
+    "errSlugInvalid": "Slug 只能包含小写字母、数字和连字符",
+    "created": "项目创建成功"
+  },
+  "logs": {
+    "recordCount": "共 {{total}} 条操作记录 · 不包含任何敏感凭据信息",
+    "emptyTitle": "暂无日志",
+    "emptyDesc": "项目内操作记录会显示在这里。",
+    "colTime": "时间",
+    "colAction": "操作",
+    "colResource": "资源",
+    "colResult": "结果",
+    "prevPage": "上一页",
+    "nextPage": "下一页"
+  },
+  "nav": {
+    "projects": "项目"
+  }
+}

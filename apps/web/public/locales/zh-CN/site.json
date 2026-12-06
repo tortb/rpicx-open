@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "遇到问题或需要帮助时，可以通过以下方式联系我们。",
+    "empty": "暂未配置对外公开的联系方式。",
+    "noscript": "页面需要 JavaScript 才能显示完整的邮箱地址与二维码，请在浏览器中启用 JavaScript。",
+    "sendEmail": "发送邮件",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "复制失败，请手动复制",
+    "open": "打开",
+    "qrZoom": "放大二维码",
+    "close": "关闭",
+    "prepareTitle": "联系前请准备",
+    "prepareUser": "你的用户名或注册邮箱",
+    "prepareIssue": "问题的详细描述（含报错信息）",
+    "warning": "请勿在消息中发送密码、验证码或完整密钥。",
+    "loading": "加载中…",
+    "loadFailed": "联系信息加载失败，请稍后重试。",
+    "retry": "重试",
+    "prepareProof": "相关凭证或说明（如涉及）"
+  },
+  "legal": {
+    "back": "返回",
+    "notFound": "未找到该文档，或它尚未发布。",
+    "fallback": "该文档暂无当前语言版本，已显示 {{locale}} 语言版本。",
+    "version": "版本 {{version}}",
+    "effectiveAt": "生效日期：{{date}}",
+    "loading": "加载中…",
+    "loadFailed": "文档加载失败，请稍后重试。",
+    "retry": "重试"
+  },
+  "footer": {
+    "contact": "联系我们",
+    "legal": "协议与政策",
+    "qualifications": "营业执照/资质",
+    "icpTitle": "工业和信息化部备案管理系统",
+    "policeTitle": "全国互联网安全管理服务平台",
+    "rights": "版权所有",
+    "qualificationTitle": "资质公示",
+    "qualificationUpdated": "更新于 {{date}}",
+    "viewerClose": "关闭",
+    "loadFailed": "站点信息加载失败"
+  }
+}

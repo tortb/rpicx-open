@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "title": "聯絡我們",
+    "subtitle": "遇到問題或需要協助時，可以透過以下方式聯絡我們。",
+    "empty": "暫未設定對外公開的聯絡方式。",
+    "noscript": "頁面需要 JavaScript 才能顯示完整的電子郵件與 QR code，請在瀏覽器中啟用 JavaScript。",
+    "sendEmail": "傳送電子郵件",
+    "copy": "複製",
+    "copied": "已複製",
+    "copyFailed": "複製失敗，請手動複製",
+    "open": "開啟",
+    "qrZoom": "放大 QR code",
+    "close": "關閉",
+    "prepareTitle": "聯絡前請準備",
+    "prepareUser": "你的使用者名稱或註冊信箱",
+    "prepareIssue": "問題的詳細描述（含錯誤訊息）",
+    "warning": "請勿在訊息中傳送密碼、驗證碼或完整金鑰。",
+    "loading": "載入中…",
+    "loadFailed": "聯絡資訊載入失敗，請稍後再試。",
+    "retry": "重試",
+    "prepareProof": "相關憑證或說明（如涉及）"
+  },
+  "legal": {
+    "back": "返回",
+    "notFound": "找不到該文件，或它尚未發布。",
+    "fallback": "該文件暫無目前語言版本，已顯示 {{locale}} 語言版本。",
+    "version": "版本 {{version}}",
+    "effectiveAt": "生效日期：{{date}}",
+    "loading": "載入中…",
+    "loadFailed": "文件載入失敗，請稍後再試。",
+    "retry": "重試"
+  },
+  "footer": {
+    "contact": "聯絡我們",
+    "legal": "協議與政策",
+    "qualifications": "營業執照/資質",
+    "icpTitle": "工業和信息化部備案管理系統",
+    "policeTitle": "全國互聯網安全管理服務平台",
+    "rights": "版權所有",
+    "qualificationTitle": "資質公示",
+    "qualificationUpdated": "更新於 {{date}}",
+    "viewerClose": "關閉",
+    "loadFailed": "站點資訊載入失敗"
+  }
+}

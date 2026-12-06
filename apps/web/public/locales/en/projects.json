@@ -1,0 +1,114 @@
+{
+  "projectDetail": {
+    "apiKeysDesc": "Create and revoke access keys",
+    "logsTitle": "Activity logs",
+    "logsDesc": "See every action recorded inside this project"
+  },
+  "projectSettings": {
+    "infoTitle": "Project information",
+    "nameLabel": "Name",
+    "slugLabel": "Slug (must be unique across projects)",
+    "descLabel": "Description",
+    "saved": "Settings saved",
+    "membersTitle": "Members",
+    "roleLine": "Your role: {{role}}",
+    "memberIdPlaceholder": "User ID (UUID)",
+    "memberRoleAria": "Member role",
+    "addMemberBtn": "Add member",
+    "memberAdded": "Member added (or role updated)",
+    "removeBtn": "Remove",
+    "memberRemoved": "Member removed",
+    "dangerTitle": "Danger zone",
+    "dangerDesc": "Deleting a project also deletes its members, API keys, upload records and logs. This cannot be undone.",
+    "deleteProjectBtn": "Delete project",
+    "deleteDialogTitle": "Delete this project?",
+    "deleteDialogMessage": "Deleting a project also deletes its members, API keys, upload records and logs. This cannot be undone."
+  },
+  "apiKeys": {
+    "createTitle": "Create API key",
+    "namePlaceholder": "Name (e.g. Production)",
+    "scopeAria": "Scopes",
+    "createBtn": "Create",
+    "errNameRequired": "Enter a key name",
+    "created": "API key created",
+    "plainHint": "The plaintext is shown only once at creation; the database stores a hash only.",
+    "createdHint": "Created. Copy it now - it will never be shown again after closing.",
+    "emptyTitle": "No API keys yet",
+    "emptyDesc": "Create a project-level API key for programmatic access.",
+    "revoked": "Revoked",
+    "createdAt": "created {{date}}",
+    "lastUsedAt": "last used {{date}}",
+    "revoke": "Revoke",
+    "revokeDialogTitle": "Revoke API key",
+    "revokeDialogDesc": "Revoke this API key? Clients using it will stop working immediately."
+  },
+  "projectFiles": {
+    "requestingSignature": "Requesting upload signature...",
+    "uploadingDirect": "Uploading directly to object storage (browser → object storage)...",
+    "directUploadFailed": "Direct upload failed: HTTP {{status}}",
+    "uploadSuccess": "Upload complete, the file is stored in {{storage}} and will be publicly accessible after review",
+    "uploadFailed": "Upload failed",
+    "uploading": "Uploading...",
+    "uploadBtn": "Upload file",
+    "refreshTitle": "Refresh",
+    "refreshAria": "Refresh file list",
+    "intro": "Files are uploaded and downloaded directly from the browser to object storage via Presigned URLs; the server never proxies file content. The list aggregates every storage in the project, and each row shows the storage the file actually lives in.",
+    "emptyTitle": "No files yet",
+    "emptyDesc": "Upload your first file and see direct browser-to-storage upload in action.",
+    "colKey": "Object key",
+    "colSize": "Size",
+    "colModified": "Modified",
+    "downloadTitle": "Signed download",
+    "title": "Project files",
+    "upload": "Upload file",
+    "download": "Download"
+  },
+  "projectTabs": {
+    "backToList": "Project list",
+    "overview": "Overview",
+    "files": "Files",
+    "apiKeys": "API Keys",
+    "logs": "Logs",
+    "settings": "Settings"
+  },
+  "shared": {
+    "newProject": "New project",
+    "createProject": "Create project",
+    "create": "Create",
+    "creating": "Creating...",
+    "createdAt": "Created {{date}}",
+    "loading": "Loading...",
+    "refresh": "Refresh"
+  },
+  "dashboard": {
+    "title": "Project console",
+    "subtitle": "Manage members, API keys and uploaded files for SDK and automation workflows.",
+    "myProjects": "My projects",
+    "emptyTitle": "No projects yet",
+    "emptyDesc": "Create your first project, generate an API key and start uploading files."
+  },
+  "projects": {
+    "desc": "Manage projects, members and API access.",
+    "namePlaceholder": "Project name (required)",
+    "slugPlaceholder": "Slug (optional, e.g. my-image-cdn)",
+    "emptyTitle": "No projects",
+    "emptyDesc": "Create a project to generate API keys and upload files.",
+    "errNameRequired": "Enter a project name",
+    "errSlugInvalid": "The slug may only contain lowercase letters, digits and hyphens",
+    "created": "Project created"
+  },
+  "logs": {
+    "recordCount": "{{total}} activity records - no sensitive credentials included",
+    "emptyTitle": "No logs yet",
+    "emptyDesc": "Actions performed in this project appear here.",
+    "colTime": "Time",
+    "colAction": "Action",
+    "colResource": "Resource",
+    "colResult": "Result",
+    "prevPage": "Previous",
+    "nextPage": "Next"
+  },
+  "nav": {
+    "projects": "Projects"
+  }
+}

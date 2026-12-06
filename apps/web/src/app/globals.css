@@ -1,0 +1,539 @@
+@import "tailwindcss";
+
+/* ---- 动态视口高度变量（解决移动端 100vh 被地址栏遮挡的问题）---- */
+/*
+ * ============================================================================
+ * rpicx Design Tokens (Spec 10)
+ * 全站唯一取值来源。页面中禁止出现未登记的颜色/字号/圆角/阴影/时长魔法数字。
+ * Tailwind v4 通过 @theme inline 将下方 token 暴露为工具类（bg-surface / text-muted
+ * / rounded-xl / shadow-md / ease-emphasized ...）。
+ * ============================================================================
+ */
+:root {
+  /* 动态视口高度（解决移动端 100vh 被地址栏遮挡） */
+  --dvh: 100dvh;
+  --svh: 100svh;
+  --lvh: 100lvh;
+
+  /* ---- 颜色 · 浅色 ---- */
+  --background: #fbfbfd;          /* 页面底色 */
+  --surface: #f2f2f4;             /* 次级面板（侧栏/工具条） */
+  --surface-raised: #ffffff;      /* 卡片/弹层 */
+  --surface-sunken: #ededf0;      /* 凹陷区域（表头/输入槽） */
+  --foreground: #1d1d1f;          /* 主文本 */
+  --foreground-strong: #000000;   /* 标题强调 */
+  --muted: #6e6e73;               /* 次要文本（满足 AA on #fff） */
+  --muted-strong: #4a4a4f;        /* 次要文本（更强对比） */
+  --line: rgba(60, 60, 67, 0.16); /* 细边框 */
+  --line-strong: rgba(60, 60, 67, 0.29);
+  --accent: #0a6ed1;              /* 强调色（少量、高饱和） */
+  --accent-strong: #0855a3;
+  --accent-soft: rgba(10, 110, 209, 0.10);
+  --accent-foreground: #ffffff;
+  --success: #248a3d;
+  --success-soft: rgba(36, 138, 61, 0.12);
+  --warning: #b25000;
+  --warning-soft: rgba(178, 80, 0, 0.12);
+  --error: #d70015;
+  --error-soft: rgba(215, 0, 21, 0.10);
+  --info: #0071e3;
+  --info-soft: rgba(0, 113, 227, 0.10);
+  --overlay: rgba(0, 0, 0, 0.42);
+  --sidebar-bg: #f2f2f4;
+
+  /* ---- 阴影（柔和、克制） ---- */
+  --shadow-xs: 0 1px 2px rgba(20, 28, 38, 0.06);
+  --shadow-sm: 0 2px 8px rgba(20, 28, 38, 0.07);
+  --shadow-md: 0 8px 24px rgba(20, 28, 38, 0.10);
+  --shadow-lg: 0 20px 48px rgba(20, 28, 38, 0.16);
+  --shadow: 0 12px 32px rgba(20, 28, 38, 0.08); /* 兼容旧引用 */
+
+  /* ---- 毛玻璃层级 ---- */
+  --blur-thin: 8px;
+  --blur-regular: 20px;
+  --blur-thick: 32px;
+
+  /* ---- 圆角体系 ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---- 行高 / 字距（中英文混排统一） ---- */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --tracking-tight: -0.015em;
+  --tracking-normal: -0.008em;
+  --tracking-wide: 0.01em;
+
+  /* ---- 动效时长与曲线 ---- */
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- 层级（避免散落 z-50 之类魔法数字） ---- */
+  --z-base: 0;
+  --z-sticky: 30;
+  --z-drawer: 40;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-sheet: 115;
+  --z-popover: 120;
+  --z-dropdown: 130;
+  --z-toast: 140;
+  --z-tooltip: 150;
+}
+
+[data-theme="dark"] {
+  /* ---- 颜色 · 深色（完整对偶，均满足 AA） ---- */
+  --background: #15171a;
+  --surface: #1c1f23;
+  --surface-raised: #26292e;
+  --surface-sunken: #202327;
+  --foreground: #f5f5f7;
+  --foreground-strong: #ffffff;
+  --muted: #a1a1a8;
+  --muted-strong: #c7c7cf;
+  --line: rgba(235, 235, 245, 0.14);
+  --line-strong: rgba(235, 235, 245, 0.28);
+  --accent: #6fb2ff;
+  --accent-strong: #8cc2ff;
+  --accent-soft: rgba(111, 178, 255, 0.16);
+  --accent-foreground: #08131f;
+  --success: #4cd964;
+  --success-soft: rgba(76, 217, 100, 0.16);
+  --warning: #ffb340;
+  --warning-soft: rgba(255, 179, 64, 0.16);
+  --error: #ff6b62;
+  --error-soft: rgba(255, 107, 98, 0.16);
+  --info: #6fb2ff;
+  --info-soft: rgba(111, 178, 255, 0.16);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --sidebar-bg: #1a1c1f;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.52);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+@theme inline {
+  /* 颜色：生成 bg-[color] / text-[color] / border-[color] / ring-[color] 工具类 */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-foreground: var(--foreground);
+  --color-foreground-strong: var(--foreground-strong);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sidebar: var(--sidebar-bg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-overlay: var(--overlay);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  /* 圆角：rounded-sm…rounded-3xl / rounded-pill */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-pill: var(--radius-pill);
+
+  /* 阴影：shadow-xs…shadow-lg */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* 毛玻璃：blur-thin/regular/thick */
+  --blur-thin: var(--blur-thin);
+  --blur-regular: var(--blur-regular);
+  --blur-thick: var(--blur-thick);
+
+  /* 动效曲线：ease-standard/emphasized/exit */
+  --ease-standard: var(--ease-standard);
+  --ease-emphasized: var(--ease-emphasized);
+  --ease-exit: var(--ease-exit);
+
+  /* 行高 / 字距：leading-* / tracking-* */
+  --leading-tight: var(--leading-tight);
+  --leading-snug: var(--leading-snug);
+  --leading-normal: var(--leading-normal);
+  --leading-relaxed: var(--leading-relaxed);
+  --tracking-tight: var(--tracking-tight);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: var(--tracking-wide);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--background); color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-normal);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent); outline-offset: 2px; }
+select, select[class] { border-radius: 16px !important; }
+select[class*="rounded-xl"] { border-radius: 16px !important; }
+select:not([class*="bg-"]) { background-color: var(--surface-raised); }
+select:not([class*="text-"]) { color: var(--foreground); }
+select:not([class*="appearance-"]) {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+}
+select {
+  border: 1px solid var(--line);
+  color-scheme: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+select:hover:not(:disabled) { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+select:disabled { cursor: not-allowed; opacity: 0.55; }
+select option { background: var(--surface-raised); color: var(--foreground); }
+::selection { background: var(--accent-soft); color: var(--foreground); }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- 页面过渡动画 ---- */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 共享元素放大转场 (从缩略图到全屏) */
+@keyframes expand-detail {
+  from { opacity: 0.85; clip-path: inset(0 0 0 0 round 12px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 0); }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---- 轻量入场工具类：覆盖 animate-in / fade-in / zoom-in-95 等常用组合 ---- */
+.animate-in {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+.animate-in.fade-in { animation-name: fade-in; }
+.animate-in.zoom-in-95 { animation-name: scale-in; }
+
+.animate-expand-detail {
+  animation: expand-detail 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---- 骨架屏 shimmer ---- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--line) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ---- 无障碍：跳过导航链接 ---- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---- 响应式 touch target 增强 ---- */
+@media (pointer: coarse) {
+  button, a, [role="button"], [role="checkbox"], [role="link"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ========== 移动端专属样式 ========== */
+
+/* ---- 安全区域适配 ---- */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-area-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.safe-area-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ---- 移动端全屏容器（使用 dvh 避免地址栏遮挡）---- */
+.mobile-fullscreen {
+  position: fixed;
+  inset: 0;
+  height: var(--dvh);
+  height: 100dvh;
+  width: 100%;
+}
+
+/* ---- 底部抽屉面板容器 ---- */
+.bottom-sheet-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  max-height: 90dvh;
+  overflow-y: auto;
+  /* 底部安全区域 + 额外内边距 */
+  padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 16px);
+  background: var(--surface-raised);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- ActionSheet 底部上滑动画 ---- */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.animate-slide-down {
+  animation: slide-down 0.25s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+/* ---- 遮罩层淡入动画 ---- */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ---- iOS 平滑滚动（解决 iOS Safari 滚动卡顿）---- */
+.ios-smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* ---- 触屏设备视频标签默认内联播放 ---- */
+video[playsinline] {
+  /* 确保 iOS Safari 不会自动全屏 */
+  -webkit-playsinline: true;
+}
+
+/* ---- 文本选中禁用（手势操作区域）---- */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---- 触屏设备表单元素字号不小于 16px（防止 iOS 缩放）---- */
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* ---- 移动端小幅圆角适配 ---- */
+@media (max-width: 640px) {
+  .mobile-rounded {
+    border-radius: 16px;
+  }
+}
+
+/* ---- 横屏安全区域适配 ---- */
+@media (orientation: landscape) {
+  .safe-area-top {
+    padding-top: 0px; /* 横屏时顶部无刘海 */
+  }
+}
+
+/* ---- 上传按钮呼吸动画（移动端）---- */
+@keyframes upload-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(1.03); }
+}
+@media (pointer: coarse) {
+  .upload-pulse {
+    animation: upload-pulse 3s ease-in-out infinite;
+  }
+}
+
+/* ---- iPhone 底部安全区域适配 ---- */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+ * Spec 10 通用工具层 —— 一律从 token 取值，供全站复用
+ * ========================================================================== */
+
+/* ---- 毛玻璃（三级）---- */
+.glass-thin {
+  background: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  backdrop-filter: blur(var(--blur-thin)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur-thin)) saturate(160%);
+}
+.glass {
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+  backdrop-filter: blur(var(--blur-regular)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-regular)) saturate(180%);
+}
+.glass-thick {
+  background: color-mix(in srgb, var(--surface-raised) 64%, transparent);
+  backdrop-filter: blur(var(--blur-thick)) saturate(190%);
+  -webkit-backdrop-filter: blur(var(--blur-thick)) saturate(190%);
+}
+/* 低端设备 / 用户偏好降级：关闭透明，改用不透明表面色（避免卡顿） */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-thin, .glass, .glass-thick {
+    background: var(--surface-raised);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-thin, .glass, .glass-thick { background: var(--surface-raised); }
+}
+
+/* ---- 层级工具（替代散落 z-50） ---- */
+.z-sticky   { z-index: var(--z-sticky); }
+.z-drawer   { z-index: var(--z-drawer); }
+.z-overlay  { z-index: var(--z-overlay); }
+.z-modal    { z-index: var(--z-modal); }
+.z-sheet    { z-index: var(--z-sheet); }
+.z-popover  { z-index: var(--z-popover); }
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-toast    { z-index: var(--z-toast); }
+.z-tooltip  { z-index: var(--z-tooltip); }
+
+/* ---- 统一过渡 ---- */
+.transition-standard {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* ---- 统一卡片 ---- */
+.card-surface {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ---- 隐藏滚动条（横向 chip 行 / 底部弹层） ---- */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---- 触控目标不小于 44px（浮层内条目） ---- */
+.touch-target { min-height: 44px; }
+
+/* ---- 文本溢出保护（法语等长文案） ---- */
+.text-safe { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---- 底部操作面板 / Sheet 通用容器 ---- */
+.sheet-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sheet);
+  max-height: min(88dvh, 88vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-raised);
+  border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.18);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.sheet-grabber {
+  width: 36px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  margin: 8px auto 4px;
+  flex: none;
+}

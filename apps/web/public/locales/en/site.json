@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "If you need help, reach us through any of the channels below.",
+    "empty": "No public contact channels are configured yet.",
+    "noscript": "JavaScript is required to reveal the full email addresses and QR codes. Please enable JavaScript in your browser.",
+    "sendEmail": "Send email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed, please copy manually",
+    "open": "Open",
+    "qrZoom": "Enlarge QR code",
+    "close": "Close",
+    "prepareTitle": "Before you contact us",
+    "prepareUser": "Your username or registered email",
+    "prepareIssue": "A detailed description of the issue (with error messages)",
+    "warning": "Never send passwords, verification codes, or full keys in your message.",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load contact information. Please try again later.",
+    "retry": "Retry",
+    "prepareProof": "Supporting evidence or details (if applicable)"
+  },
+  "legal": {
+    "back": "Back",
+    "notFound": "This document was not found, or it has not been published yet.",
+    "fallback": "This document is not available in the current language; showing the {{locale}} version.",
+    "version": "Version {{version}}",
+    "effectiveAt": "Effective: {{date}}",
+    "loading": "Loading…",
+    "loadFailed": "Failed to load the document. Please try again later.",
+    "retry": "Retry"
+  },
+  "footer": {
+    "contact": "Contact us",
+    "legal": "Legal & policies",
+    "qualifications": "Licenses & credentials",
+    "icpTitle": "MIIT filing portal",
+    "policeTitle": "National Internet Security Management Service Platform",
+    "rights": "All rights reserved",
+    "qualificationTitle": "Credentials",
+    "qualificationUpdated": "Updated {{date}}",
+    "viewerClose": "Close",
+    "loadFailed": "Failed to load site information"
+  }
+}

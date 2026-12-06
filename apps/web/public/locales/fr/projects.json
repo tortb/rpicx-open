@@ -1,0 +1,114 @@
+{
+  "projectDetail": {
+    "apiKeysDesc": "Créer et révoquer des clés d'accès",
+    "logsTitle": "Journaux d'activité",
+    "logsDesc": "Consultez toutes les actions enregistrées du projet"
+  },
+  "projectSettings": {
+    "infoTitle": "Informations du projet",
+    "nameLabel": "Nom",
+    "slugLabel": "Slug (unique parmi les projets)",
+    "descLabel": "Description",
+    "saved": "Paramètres enregistrés",
+    "membersTitle": "Membres",
+    "roleLine": "Votre rôle : {{role}}",
+    "memberIdPlaceholder": "ID utilisateur (UUID)",
+    "memberRoleAria": "Rôle du membre",
+    "addMemberBtn": "Ajouter un membre",
+    "memberAdded": "Membre ajouté (ou rôle mis à jour)",
+    "removeBtn": "Retirer",
+    "memberRemoved": "Membre retiré",
+    "dangerTitle": "Zone de danger",
+    "dangerDesc": "La suppression d’un projet supprime aussi ses membres, clés API, imports et journaux. Cette action est irréversible.",
+    "deleteProjectBtn": "Supprimer le projet",
+    "deleteDialogTitle": "Supprimer ce projet ?",
+    "deleteDialogMessage": "La suppression d’un projet supprime aussi ses membres, clés API, imports et journaux. Cette action est irréversible."
+  },
+  "apiKeys": {
+    "createTitle": "Créer une clé API",
+    "namePlaceholder": "Nom (ex. Production)",
+    "scopeAria": "Portées",
+    "createBtn": "Créer",
+    "errNameRequired": "Saisissez un nom de clé",
+    "created": "Clé API créée",
+    "plainHint": "Le texte en clair n’est affiché qu’une seule fois, à la création ; la base de données ne stocke qu’un hash.",
+    "createdHint": "Créée. Copiez-la maintenant : elle ne sera plus visible après fermeture.",
+    "emptyTitle": "Aucune clé API",
+    "emptyDesc": "Créez une clé API de projet pour l’accès programmatique.",
+    "revoked": "Révoquée",
+    "createdAt": "créée le {{date}}",
+    "lastUsedAt": "dernière utilisation {{date}}",
+    "revoke": "Révoquer",
+    "revokeDialogTitle": "Révoquer la clé API",
+    "revokeDialogDesc": "Révoquer cette clé API ? Les clients qui l’utilisent cesseront immédiatement de fonctionner."
+  },
+  "projectFiles": {
+    "requestingSignature": "Demande de signature d’envoi...",
+    "uploadingDirect": "Envoi direct vers le stockage objet (navigateur → stockage objet)...",
+    "directUploadFailed": "Échec de l’envoi direct : HTTP {{status}}",
+    "uploadSuccess": "Envoi réussi, le fichier est stocké dans {{storage}} et sera accessible publiquement après validation",
+    "uploadFailed": "Échec de l’envoi",
+    "uploading": "Envoi...",
+    "uploadBtn": "Envoyer un fichier",
+    "refreshTitle": "Actualiser",
+    "refreshAria": "Actualiser la liste des fichiers",
+    "intro": "Les fichiers sont envoyés et téléchargés directement du navigateur vers le stockage objet via des URLs présignées ; le serveur ne relaie jamais le contenu. La liste agrège tous les stockages du projet et indique pour chaque ligne le stockage où se trouve le fichier.",
+    "emptyTitle": "Aucun fichier",
+    "emptyDesc": "Envoyez votre premier fichier pour découvrir l’envoi direct navigateur → stockage.",
+    "colKey": "Clé d’objet",
+    "colSize": "Taille",
+    "colModified": "Modification",
+    "downloadTitle": "Téléchargement signé",
+    "title": "Fichiers du projet",
+    "upload": "Téléverser",
+    "download": "Télécharger"
+  },
+  "projectTabs": {
+    "backToList": "Liste des projets",
+    "overview": "Vue d'ensemble",
+    "files": "Fichiers",
+    "apiKeys": "Clés API",
+    "logs": "Journaux",
+    "settings": "Paramètres"
+  },
+  "shared": {
+    "newProject": "Nouveau projet",
+    "createProject": "Créer un projet",
+    "create": "Créer",
+    "creating": "Création...",
+    "createdAt": "Créé le {{date}}",
+    "loading": "Chargement...",
+    "refresh": "Actualiser"
+  },
+  "dashboard": {
+    "title": "Console des projets",
+    "subtitle": "Gérez les membres, les clés API et les fichiers importés pour les SDK et l’automatisation.",
+    "myProjects": "Mes projets",
+    "emptyTitle": "Aucun projet pour le moment",
+    "emptyDesc": "Créez votre premier projet, générez une clé API et commencez à importer des fichiers."
+  },
+  "projects": {
+    "desc": "Gérez les projets, les membres et l’accès API.",
+    "namePlaceholder": "Nom du projet (obligatoire)",
+    "slugPlaceholder": "Slug (facultatif, ex. my-image-cdn)",
+    "emptyTitle": "Aucun projet",
+    "emptyDesc": "Créez un projet pour générer des clés API et importer des fichiers.",
+    "errNameRequired": "Saisissez un nom de projet",
+    "errSlugInvalid": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des tirets",
+    "created": "Projet créé"
+  },
+  "logs": {
+    "recordCount": "{{total}} actions enregistrées · aucune information d'identification sensible",
+    "emptyTitle": "Aucun journal",
+    "emptyDesc": "Les actions effectuées dans ce projet s'affichent ici.",
+    "colTime": "Date",
+    "colAction": "Action",
+    "colResource": "Ressource",
+    "colResult": "Résultat",
+    "prevPage": "Page précédente",
+    "nextPage": "Page suivante"
+  },
+  "nav": {
+    "projects": "Projets"
+  }
+}

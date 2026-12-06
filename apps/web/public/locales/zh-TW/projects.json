@@ -1,0 +1,114 @@
+{
+  "projectDetail": {
+    "apiKeysDesc": "建立與撤銷存取金鑰",
+    "logsTitle": "操作日誌",
+    "logsDesc": "檢視專案內的所有操作紀錄"
+  },
+  "projectSettings": {
+    "infoTitle": "專案資訊",
+    "nameLabel": "名稱",
+    "slugLabel": "Slug（不可與其他專案重複）",
+    "descLabel": "描述",
+    "saved": "設定已儲存",
+    "membersTitle": "成員",
+    "roleLine": "你的角色：{{role}}",
+    "memberIdPlaceholder": "使用者 ID（UUID）",
+    "memberRoleAria": "成員角色",
+    "addMemberBtn": "新增成員",
+    "memberAdded": "成員已新增（或已更新角色）",
+    "removeBtn": "移除",
+    "memberRemoved": "成員已移除",
+    "dangerTitle": "危險區",
+    "dangerDesc": "刪除專案會串聯刪除成員、API 金鑰、上傳記錄與日誌。此操作不可復原。",
+    "deleteProjectBtn": "刪除專案",
+    "deleteDialogTitle": "刪除該專案？",
+    "deleteDialogMessage": "刪除專案會串聯刪除成員、API 金鑰、上傳記錄與日誌。此操作不可復原。"
+  },
+  "apiKeys": {
+    "createTitle": "建立 API Key",
+    "namePlaceholder": "名稱（如 Production）",
+    "scopeAria": "權限範圍",
+    "createBtn": "建立",
+    "errNameRequired": "請輸入 Key 名稱",
+    "created": "API Key 建立成功",
+    "plainHint": "明文只在建立成功時顯示一次，資料庫僅儲存雜湊值。",
+    "createdHint": "建立成功！請立即複製，關閉後不可再次檢視。",
+    "emptyTitle": "尚無 API Key",
+    "emptyDesc": "建立專案層級 API Key 用於程式化存取。",
+    "revoked": "已撤銷",
+    "createdAt": "建立於 {{date}}",
+    "lastUsedAt": "最近使用 {{date}}",
+    "revoke": "撤銷",
+    "revokeDialogTitle": "撤銷 API Key",
+    "revokeDialogDesc": "確定撤銷該 API Key 嗎？使用它的用戶端將立即失效。"
+  },
+  "projectFiles": {
+    "requestingSignature": "申請上傳簽名...",
+    "uploadingDirect": "直傳物件儲存中（瀏覽器 → 物件儲存）...",
+    "directUploadFailed": "直傳失敗：HTTP {{status}}",
+    "uploadSuccess": "上傳成功，檔案已存入 {{storage}}，審核通過後即可公開存取",
+    "uploadFailed": "上傳失敗",
+    "uploading": "上傳中...",
+    "uploadBtn": "上傳檔案",
+    "refreshTitle": "重新整理",
+    "refreshAria": "重新整理檔案清單",
+    "intro": "檔案透過 Presigned URL 從瀏覽器直接上傳／下載到物件儲存，伺服器不代理檔案內容。清單彙總專案下全部儲存，每列標註檔案實際所在的儲存。",
+    "emptyTitle": "尚無檔案",
+    "emptyDesc": "上傳第一個檔案，體驗瀏覽器直傳物件儲存。",
+    "colKey": "物件 Key",
+    "colSize": "大小",
+    "colModified": "修改時間",
+    "downloadTitle": "簽名下載",
+    "title": "專案檔案",
+    "upload": "上傳檔案",
+    "download": "下載"
+  },
+  "projectTabs": {
+    "backToList": "專案清單",
+    "overview": "概覽",
+    "files": "檔案",
+    "apiKeys": "API Keys",
+    "logs": "日誌",
+    "settings": "設定"
+  },
+  "shared": {
+    "newProject": "新建專案",
+    "createProject": "建立專案",
+    "create": "建立",
+    "creating": "建立中...",
+    "createdAt": "建立於 {{date}}",
+    "loading": "載入中...",
+    "refresh": "重新整理"
+  },
+  "dashboard": {
+    "title": "專案控制台",
+    "subtitle": "管理專案成員、API 金鑰與上傳檔案，供 SDK 與自動化流程呼叫。",
+    "myProjects": "我的專案",
+    "emptyTitle": "還沒有專案",
+    "emptyDesc": "建立第一個專案，產生 API 金鑰並開始上傳檔案。"
+  },
+  "projects": {
+    "desc": "管理專案、成員與 API 接入。",
+    "namePlaceholder": "專案名稱（必填）",
+    "slugPlaceholder": "Slug（選填，如 my-image-cdn）",
+    "emptyTitle": "尚無專案",
+    "emptyDesc": "建立專案後即可產生 API 金鑰並上傳檔案。",
+    "errNameRequired": "請輸入專案名稱",
+    "errSlugInvalid": "Slug 只能包含小寫字母、數字和連字號",
+    "created": "專案建立成功"
+  },
+  "logs": {
+    "recordCount": "共 {{total}} 條操作紀錄 · 不包含任何敏感憑證資訊",
+    "emptyTitle": "尚無日誌",
+    "emptyDesc": "專案內的操作紀錄會顯示在這裡。",
+    "colTime": "時間",
+    "colAction": "操作",
+    "colResource": "資源",
+    "colResult": "結果",
+    "prevPage": "上一頁",
+    "nextPage": "下一頁"
+  },
+  "nav": {
+    "projects": "專案"
+  }
+}
