@@ -1,0 +1,113 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: rpicx
+      # 必须来自 .env；缺失时 compose 直接报错，避免默认弱口令进入生产
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: rpicx
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rpicx"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+
+  migrate:
+    build: ./backend
+    command: ["migrate", "up"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://rpicx:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/rpicx?sslmode=disable
+      MIGRATIONS_DIR: /app/migrations
+    volumes:
+      - ./migrations:/app/migrations:ro
+      - rpicxkeys:/run/rpicx
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build: ./backend
+    command: api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://rpicx:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/rpicx?sslmode=disable
+      REDIS_ADDR: redis:6379
+      HTTP_ADDR: :8080
+    volumes:
+      - rpicxkeys:/run/rpicx
+      - rpicxdata:/data
+    ports:
+      - "8080:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    build: ./backend
+    command: worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://rpicx:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/rpicx?sslmode=disable
+      REDIS_ADDR: redis:6379
+    volumes:
+      - rpicxkeys:/run/rpicx
+      - rpicxdata:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        # NEXT_PUBLIC_* 是构建期常量：换域名后必须重新 build，不能只改运行时环境变量
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080/api/v1}
+        NEXT_PUBLIC_ASSET_EVENTS_URL: ${NEXT_PUBLIC_ASSET_EVENTS_URL:-http://localhost:8080/api/v1/events/assets}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080/api/v1}
+      NEXT_PUBLIC_ASSET_EVENTS_URL: ${NEXT_PUBLIC_ASSET_EVENTS_URL:-http://localhost:8080/api/v1/events/assets}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      # 留空时 MinIO 会因凭据长度不足拒绝启动（fail-closed），不会回落到 minioadmin；
+      # 使用 minio profile 前必须在 .env 里设置强口令
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
+    volumes:
+      - miniodata:/data
+    ports:
+      # 仅本机可访问：MinIO 管理面与控制台不暴露到公网
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    profiles: ["minio"]
+
+volumes:
+  pgdata:
+  redisdata:
+  rpicxkeys:
+  rpicxdata:
+  miniodata:
